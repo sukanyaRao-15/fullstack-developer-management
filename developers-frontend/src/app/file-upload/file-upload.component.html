@@ -1,0 +1,24 @@
+<div class="upload-container">
+  <h2>Upload File</h2>
+
+  <input
+    #fileInput
+    type="file"
+    (change)="onFileSelected($event)"
+  />
+  <p *ngIf="isUploading">Uploading...</p>
+  <p *ngIf="selectedFile">
+    Selected file: {{ selectedFile.name }}
+  </p>
+<div style="margin: 2px; padding-bottom: 10px; padding-top: 10px;">
+<button (click)="uploadFile()" [disabled]="!selectedFile || isUploading">
+  Upload
+</button>
+</div>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+<p *ngIf="successMessage">{{ successMessage }}</p>
+
+<div *ngFor="let file of uploadedFiles" style="padding: 5px;">
+  {{ file }}
+</div>
+</div>

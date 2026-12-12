@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# Uploaded files
+uploads/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
