@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FileUploadService {
 
-  private apiUrl = 'http://127.0.0.1:8000/uploads/';
-
+  private apiUrl = `${environment.apiUrl}/uploads/`;
+  
   constructor(private http: HttpClient) {}
 
   uploadFile(file: File): Observable<any> {

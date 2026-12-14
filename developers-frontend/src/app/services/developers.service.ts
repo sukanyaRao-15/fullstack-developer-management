@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface Developer {
   id?: number;
@@ -23,7 +24,7 @@ export interface PaginationResponse {
 })
 export class DevelopersService {
 
-  private apiUrl = 'http://127.0.0.1:8000/db/developers';
+  private apiUrl = `${environment.apiUrl}/db/developers`;
 
   constructor(private http: HttpClient) {}
 
