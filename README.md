@@ -227,11 +227,23 @@ Screenshots of the application will be added here.
 
 ### Login Page
 
+![Login Page](screenshots/login.png)
+
 ### Registration Page
+
+![Registration Page](screenshots/register.png)
 
 ### Developer Dashboard
 
+![Developer Dashboard](screenshots/dashboard.png)
+
+### Add Developer
+
+![Add Developer](screenshots/add-developer.png)
+
 ### File Upload and Download
+
+![File Upload and Download](screenshots/file-upload.png)
 
 
 ## Author
@@ -239,5 +251,6 @@ Screenshots of the application will be added here.
 Full-Stack Developer | Angular | TypeScript | Python | FastAPI
 
 Developed as a full-stack project to demonstrate frontend development, backend API design, authentication, database management and file handling.
+
 
 
