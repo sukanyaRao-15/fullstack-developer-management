@@ -24,4 +24,11 @@ getUploadedFiles(): Observable<any> {
   return this.http.get(this.apiUrl);
 }
 
+downloadFile(savedFilename: string): Observable<Blob> {
+  return this.http.get(
+    `${this.apiUrl}download/${encodeURIComponent(savedFilename)}`,
+    { responseType: 'blob' }
+  );
+}
+
 }

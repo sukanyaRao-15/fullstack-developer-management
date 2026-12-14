@@ -1,0 +1,233 @@
+.upload-container {
+  width: 100%;
+}
+
+.upload-container h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.file-input {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.upload-status,
+.selected-file {
+  margin: 14px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.selected-file {
+  margin-top: 12px;
+  padding: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1e40af;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.upload-actions {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+.upload-btn {
+  padding: 11px 22px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.upload-btn:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.upload-error {
+  padding: 12px;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.upload-success {
+  padding: 12px;
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.uploaded-file {
+  padding: 12px;
+  margin-top: 8px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.uploaded-files-section {
+  margin-top: 24px;
+}
+
+.uploaded-files-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 12px;
+}
+
+.uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.uploaded-file:hover {
+  background-color: #eff6ff;
+}
+
+.file-icon {
+  font-size: 20px;
+}
+
+.file-name {
+  font-size: 14px;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.download-btn {
+  margin-left: auto;
+  padding: 8px 14px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.download-btn:hover {
+  background-color: #1d4ed8;
+}
+
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-item button {
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  width: auto;
+  flex-shrink: 0;
+}
+
+
+.uploaded-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.download-btn {
+  width: auto;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .uploaded-file {
+    gap: 8px;
+  }
+
+  .download-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+
+/* Prevent upload sections from exceeding their parent */
+.upload-container,
+.uploaded-files-section,
+.uploaded-file,
+.file-input,
+.selected-file,
+.upload-error,
+.upload-success {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.uploaded-file {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .upload-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .file-input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .uploaded-file {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+

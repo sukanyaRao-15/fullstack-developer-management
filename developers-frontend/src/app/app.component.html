@@ -1,16 +1,24 @@
-<app-login *ngIf="!isLoggedIn" (loginSuccess)="onLoginSuccess()">
+<app-login *ngIf="!isLoggedIn && !showRegister" (loginSuccess)="onLoginSuccess()" (registerClick)="goToRegister()">
 </app-login>
 
+<app-register *ngIf="!isLoggedIn && showRegister" (backToLogin)="backToLogin()">
+</app-register>
 
-<div *ngIf="isLoggedIn">
-  <button type="button" (click)="logout()" style="padding: 5px; float: right;">
-    Logout
-  </button>
+<div *ngIf="isLoggedIn" class="dashboard-container">
 
+  <div class="dashboard-header">
+    <div>
+      <h1>Developer Directory</h1>
+      <p>Manage your developers, skills and experience.</p>
+    </div>
 
-  <h1>Developer Directory</h1>
+    <button type="button" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
 
-  <h2>Add a Developer</h2>
+  <!-- Keep the rest of your dashboard here -->
+  <h2 class="section-title">Add a Developer</h2>
 
   <form #developerForm="ngForm" (ngSubmit)="addDeveloper()">
     <div>
@@ -39,66 +47,75 @@
     </button>
   </form>
 
-  <p *ngIf="successMessage">{{ successMessage }}</p>
-  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </p>
 
   <hr />
 
   <h2>Developers</h2>
-  <input type="text" id="" placeholder="Search by name or skill" [(ngModel)]="searchText"
+  <input type="text" class="search-input" placeholder="Search by name or skill" [(ngModel)]="searchText"
     (ngModelChange)="searchDevelopers()" />
-  <button type="button" (click)="clearSearch()">
+  <button type="button" class="clear-btn" (click)="clearSearch()">
     Clear
   </button>
+  <div class="table-responsive">
+    <table *ngIf="developers.length > 0" class="developers-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>
+            <button type="button" (click)="sortDevelopers('name')">
+              Name
+              <span *ngIf="sortBy === 'name'">
+                {{ sortOrder === 'asc' ? '↑' : '↓' }}
+              </span>
+            </button>
+          </th>
+          <th>
+            <button type="button" (click)="sortDevelopers('skill')">
+              Skill
+              <span *ngIf="sortBy === 'skill'">
+                {{ sortOrder === 'asc' ? '↑' : '↓' }}
+              </span>
+            </button>
+          </th>
+          <th>
+            <button type="button" (click)="sortDevelopers('experience')">
+              Experience (years)
+              <span *ngIf="sortBy === 'experience'">
+                {{ sortOrder === 'asc' ? '↑' : '↓' }}
+              </span>
+            </button>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-  <table *ngIf="developers.length > 0" border="1" cellpadding="8">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>
-          <button type="button" (click)="sortDevelopers('name')">
-            Name
-            <span *ngIf="sortBy === 'name'">
-              {{ sortOrder === 'asc' ? '↑' : '↓' }}
-            </span>
-          </button>
-        </th>
-        <th>
-          <button type="button" (click)="sortDevelopers('skill')">
-            Skill
-            <span *ngIf="sortBy === 'skill'">
-              {{ sortOrder === 'asc' ? '↑' : '↓' }}
-            </span>
-          </button>
-        </th>
-        <th>
-          <button type="button" (click)="sortDevelopers('experience')">
-            Experience (years)
-            <span *ngIf="sortBy === 'experience'">
-              {{ sortOrder === 'asc' ? '↑' : '↓' }}
-            </span>
-          </button>
-        </th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+      <tbody>
+        <tr *ngFor="let developer of filteredDevelopers">
+          <td>{{ developer.id }}</td>
+          <td>{{ developer.name }}</td>
+          <td>{{ developer.skill }}</td>
+          <td>{{ developer.experience }}</td>
+          <td>
+            <button class="edit-btn" (click)="editDeveloper(developer)">Edit</button>
 
-    <tbody>
-      <tr *ngFor="let developer of filteredDevelopers">
-        <td>{{ developer.id }}</td>
-        <td>{{ developer.name }}</td>
-        <td>{{ developer.skill }}</td>
-        <td>{{ developer.experience }}</td>
-        <td>
-          <button (click)="editDeveloper(developer)" style="margin-right: 5px;">Edit</button>
+            <button class="delete-btn" *ngIf="currentUserRole === 'admin'" (click)="deleteDeveloper(developer.id!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-          <button *ngIf="currentUserRole === 'admin'" (click)="deleteDeveloper(developer.id!)">
-            Delete
-          </button>
-        </td>
-      </tr>
-    </tbody>
-    <button (click)="previousPage()" [disabled]="currentPage <= 1">
+  <div class="pagination">
+    <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage <= 1">
       Previous
     </button>
 
@@ -107,16 +124,18 @@
       of {{ totalPages }}
     </span>
 
-    <button (click)="nextPage()" [disabled]="currentPage >= totalPages">
+    <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage >= totalPages">
       Next
     </button>
-  </table>
+  </div>
   <p *ngIf="!errorMessage && developers.length === 0">
     No developers found.
   </p>
 
 
-  <h4>File Upload</h4>
-  <app-file-upload></app-file-upload>
+  <div class="upload-section">
+    <h2 class="section-title">File Upload</h2>
+    <app-file-upload></app-file-upload>
+  </div>
 
 </div>

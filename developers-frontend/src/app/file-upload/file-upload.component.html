@@ -1,24 +1,51 @@
 <div class="upload-container">
   <h2>Upload File</h2>
 
-  <input
-    #fileInput
-    type="file"
-    (change)="onFileSelected($event)"
-  />
-  <p *ngIf="isUploading">Uploading...</p>
-  <p *ngIf="selectedFile">
+  <input #fileInput type="file" class="file-input" (change)="onFileSelected($event)" />
+
+  <p *ngIf="isUploading" class="upload-status">
+    Uploading...
+  </p>
+
+  <p *ngIf="selectedFile" class="selected-file">
     Selected file: {{ selectedFile.name }}
   </p>
-<div style="margin: 2px; padding-bottom: 10px; padding-top: 10px;">
-<button (click)="uploadFile()" [disabled]="!selectedFile || isUploading">
-  Upload
-</button>
-</div>
-<p *ngIf="errorMessage">{{ errorMessage }}</p>
-<p *ngIf="successMessage">{{ successMessage }}</p>
 
-<div *ngFor="let file of uploadedFiles" style="padding: 5px;">
-  {{ file }}
+  <div class="upload-actions">
+    <button class="upload-btn" (click)="uploadFile()" [disabled]="!selectedFile || isUploading">
+      Upload
+    </button>
+  </div>
+
+  <p *ngIf="errorMessage" class="upload-error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="successMessage" class="upload-success">
+    {{ successMessage }}
+  </p>
+
+  <div class="uploaded-files-section" *ngIf="uploadedFiles.length > 0">
+
+  <h3>Uploaded Files</h3>
+
+  <div class="uploaded-file" *ngFor="let file of uploadedFiles">
+
+    <span class="file-icon">
+      {{ file.original_filename.toLowerCase().endsWith('.pdf') ? '📄' : '🖼️' }}
+    </span>
+
+    <span class="file-name">
+      {{ file.original_filename }}
+    </span>
+
+    <button
+      class="download-btn"
+      (click)="downloadFile(file)">
+      Download
+    </button>
+
+  </div>
+
 </div>
 </div>

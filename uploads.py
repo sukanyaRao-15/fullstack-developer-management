@@ -1,9 +1,15 @@
 import os
 import uuid
 from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from fastapi.responses import FileResponse
 from security import get_current_user
 import models
+import json
 
+UPLOAD_DIR = "uploads"
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+METADATA_FILE = os.path.join(UPLOAD_DIR, "file_metadata.json")
 
 router = APIRouter(prefix="/uploads", tags=["Uploads"])
 
@@ -95,7 +101,16 @@ async def upload_file(file: UploadFile = File(...),current_user: models.User = D
 
     with open(file_path, "wb") as f:
             f.write(contents)
-  
+    if os.path.exists(METADATA_FILE):
+        with open(METADATA_FILE, "r") as f:
+            metadata = json.load(f)
+    else:
+        metadata = {}
+
+    metadata[unique_filename] = safe_filename
+
+    with open(METADATA_FILE, "w") as f:
+        json.dump(metadata, f, indent=4)
 
     return {
         "original_filename": file.filename,
@@ -109,9 +124,66 @@ async def upload_file(file: UploadFile = File(...),current_user: models.User = D
 def get_uploaded_files(
     current_user: models.User = Depends(get_current_user)
 ):
+    if os.path.exists(METADATA_FILE):
+        with open(METADATA_FILE, "r") as f:
+            metadata = json.load(f)
+    else:
+        metadata = {}
 
-    files = os.listdir(UPLOAD_DIR)
+    files = []
 
+    for saved_filename in os.listdir(UPLOAD_DIR):
+        if saved_filename == "file_metadata.json":
+            continue
+
+        original_filename = metadata.get(saved_filename)
+
+        if original_filename is None:
+            try:
+                uuid.UUID(saved_filename[:36])
+                original_filename = saved_filename[37:]
+            except (ValueError, IndexError):
+                original_filename = saved_filename
+
+        files.append({
+            "original_filename": original_filename,
+            "saved_filename": saved_filename
+        })
     return {
         "files": files
     }
+
+@router.get("/download/{saved_filename}")
+def download_file(
+    saved_filename: str,
+    current_user: models.User = Depends(get_current_user)
+):
+    safe_filename = os.path.basename(saved_filename)
+
+    if safe_filename != saved_filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+
+    file_path = os.path.join(UPLOAD_DIR, safe_filename)
+
+    if not os.path.isfile(file_path):
+        raise HTTPException(status_code=404, detail="File not found")
+
+    if os.path.exists(METADATA_FILE):
+        with open(METADATA_FILE, "r") as f:
+            metadata = json.load(f)
+    else:
+        metadata = {}
+
+    original_filename = metadata.get(
+        safe_filename,
+        safe_filename[37:] if len(safe_filename) > 37 else safe_filename
+    )
+
+    return FileResponse(
+        path=file_path,
+        filename=original_filename
+    )
+
+
+
+

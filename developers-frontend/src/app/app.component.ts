@@ -3,6 +3,7 @@ import { DevelopersService, Developer } from './services/developers.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+import { RegisterComponent } from './components/register/register.component';
 import {
   Subject,
   debounceTime,
@@ -22,7 +23,13 @@ import { AuthService } from './services/auth.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, FileUploadComponent, LoginComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    FileUploadComponent,
+    LoginComponent,
+    RegisterComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
@@ -46,6 +53,7 @@ export class AppComponent implements OnInit, OnDestroy {
   sortBy: string = 'id';
   sortOrder: string = 'asc';
   currentUserRole: string = '';
+  showRegister = false;
 
   private searchSubject = new Subject<string>();
   private destroy$ = new Subject<void>();
@@ -53,26 +61,27 @@ export class AppComponent implements OnInit, OnDestroy {
 
   isLoggedIn = !!localStorage.getItem('access_token');
 
-  constructor(private developersService: DevelopersService,
-    private authService: AuthService
+  constructor(
+    private developersService: DevelopersService,
+    private authService: AuthService,
   ) {}
 
-ngOnInit(): void {
-  if (this.isLoggedIn) {
-    this.authService.getCurrentUser().subscribe({
-      next: (user) => {
-        this.currentUserRole = user.role;
-        this.loadDevelopers();
-      },
-      error: () => {
-        this.logout();
-      }
-    });
+  ngOnInit(): void {
+    if (this.isLoggedIn) {
+      this.authService.getCurrentUser().subscribe({
+        next: (user) => {
+          this.currentUserRole = user.role;
+          this.loadDevelopers();
+        },
+        error: () => {
+          this.logout();
+        },
+      });
+    }
   }
-}
 
   loadDevelopers(): void {
-        const search$ = this.searchSubject.pipe(
+    const search$ = this.searchSubject.pipe(
       debounceTime(300),
       distinctUntilChanged(),
       map((search) => {
@@ -143,32 +152,32 @@ ngOnInit(): void {
     this.searchDevelopers();
   }
 
- onLoginSuccess(): void {
-  this.isLoggedIn = true;
+  onLoginSuccess(): void {
+    this.isLoggedIn = true;
 
-  this.authService.getCurrentUser().subscribe({
-    next: (user) => {
-      this.currentUserRole = user.role;
-      this.loadDevelopers();
-    },
-    error: (error) => {
-      console.error('Could not fetch user details:', error);
-      this.logout();
-    }
-  });
-}
+    this.authService.getCurrentUser().subscribe({
+      next: (user) => {
+        this.currentUserRole = user.role;
+        this.loadDevelopers();
+      },
+      error: (error) => {
+        console.error('Could not fetch user details:', error);
+        this.logout();
+      },
+    });
+  }
 
-logout(): void {
-  localStorage.removeItem('access_token');
-  localStorage.removeItem('refresh_token');
+  logout(): void {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
 
-  this.isLoggedIn = false;
-  this.currentUserRole = '';
-  this.developers = [];
-  this.searchText = '';
-  this.successMessage = '';
-  this.errorMessage = '';
-}
+    this.isLoggedIn = false;
+    this.currentUserRole = '';
+    this.developers = [];
+    this.searchText = '';
+    this.successMessage = '';
+    this.errorMessage = '';
+  }
 
   get filteredDevelopers() {
     const search = this.searchText.toLowerCase().trim();
@@ -284,7 +293,7 @@ logout(): void {
     this.pageSubject.next(this.currentPage);
   }
 
-    sortDevelopers(column: string): void {
+  sortDevelopers(column: string): void {
     if (this.sortBy === column) {
       this.sortOrder = this.sortOrder === 'asc' ? 'desc' : 'asc';
     } else {
@@ -295,6 +304,13 @@ logout(): void {
     this.pageSubject.next(1);
   }
 
+  goToRegister(): void {
+    this.showRegister = true;
+  }
+
+  backToLogin(): void {
+    this.showRegister = false;
+  }
 
   ngOnDestroy(): void {
     this.destroy$.next();

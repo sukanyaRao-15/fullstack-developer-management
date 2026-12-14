@@ -1,0 +1,50 @@
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Register to access the Developer Directory</p>
+        </div>
+
+        <form class="register-form" (ngSubmit)="register()">
+
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="Enter your username" [(ngModel)]="username"
+                required minlength="3" />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="Enter your email" [(ngModel)]="email" required />
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password"
+                [(ngModel)]="password" required minlength="8" />
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" name="confirmPassword" placeholder="Confirm your password"
+                [(ngModel)]="confirmPassword" required />
+
+            <button class="register-btn" type="submit">
+                Register
+            </button>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="#" (click)="$event.preventDefault(); backToLogin.emit()">
+                    Back to Login
+                </a>
+            </p>
+
+        </form>
+
+        <p *ngIf="successMessage" class="success-message">
+            {{ successMessage }}
+        </p>
+
+        <p *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </p>
+
+    </div>
+
+</div>

@@ -1,17 +1,44 @@
-<h2>Login</h2>
+<div class="login-page">
 
-<input
-  type="text"
-  placeholder="email"
-  [(ngModel)]="email"
-/>
+  <div class="login-card">
 
-<input
-  type="password"
-  placeholder="Password"
-  [(ngModel)]="password"
-/>
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to access your Developer Directory</p>
+    </div>
 
-<button (click)="login()">Login</button>
+    <div class="login-form">
 
-<button (click)="refreshToken()">Refresh Token</button>
+      <label for="email">Email</label>
+      <input id="email" type="text" placeholder="Enter your email" [(ngModel)]="email" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" [(ngModel)]="password" />
+
+      <button class="login-btn" (click)="login()">
+        Login
+      </button>
+      <p *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </p>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
+
+      <button class="refresh-btn" (click)="refreshToken()">
+        Refresh Token
+      </button>
+
+      <p class="register-link">
+        Don't have an account?
+        <a href="#" (click)="$event.preventDefault(); goToRegister()">
+          Create an account
+        </a>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

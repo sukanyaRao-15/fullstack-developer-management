@@ -1,27 +1,154 @@
-# DevelopersFrontend
+# Developer Management System
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+A full-stack web application built using **Angular 17** and **Python FastAPI** to manage developer information, user authentication, and file uploads.
 
-## Development server
+## Project Overview
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+This application allows users to register, log in securely, and manage developer records through an interactive dashboard. It includes role-based access control, token-based authentication, and file management.
 
-## Code scaffolding
+## Technologies Used
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+**Frontend**
+- Angular 17
+- TypeScript
+- HTML5
+- CSS3
+- RxJS
 
-## Build
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- JWT Authentication
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+**Testing**
+- Pytest
+- Angular testing tools
 
-## Running unit tests
+## Features
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Authentication and Security
+- User registration and login
+- JWT access and refresh tokens
+- Refresh token rotation and revocation
+- Protected API endpoints
+- Role-based access control
+- Admin-only developer deletion
 
-## Running end-to-end tests
+### Developer Management
+- Create and manage developer records
+- Search developers by name or skill
+- Pagination
+- Sorting by different fields
+- Edit and delete developer records
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### File Management
+- Upload PDF, PNG, and JPEG files
+- 5 MB file size limit
+- File type and content validation
+- Unique filenames for uploaded files
+- View uploaded files
+- Download uploaded files
 
-## Further help
+### User Interface
+- Responsive dashboard
+- Login and registration pages
+- Success and error messages
+- Mobile-friendly layout
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Project Structure
+
+```text
+python/
+├── developers-frontend/
+│   └── src/
+│       └── app/
+├── uploads/
+├── auth.py
+├── models.py
+├── schemas.py
+├── security.py
+├── database.py
+├── main.py
+├── tests/
+└── README.md
+```
+
+## Getting Started
+
+
+### Backend Setup
+
+Navigate to the main project directory:
+
+```bash
+cd python
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the required environment variables in a `.env` file. Do not commit secrets to GitHub.
+
+Start the FastAPI server:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend API documentation:
+
+http://127.0.0.1:8000/docs
+
+
+### Frontend Setup
+
+Navigate to the frontend directory:
+
+```bash
+cd developers-frontend
+npm install
+ng serve
+```
+
+Open:
+
+http://localhost:4200/
+
+## Running Backend Tests
+
+From the backend project directory, run:
+
+```bash
+pytest -v
+```
+
+## Database
+
+The application uses SQLite with SQLAlchemy ORM for database operations.
+
+## Future Improvements
+
+- Cloud deployment
+- Automated frontend and backend testing
+- Improved application monitoring
+
+## Author
+
+Full-Stack Developer | Angular | Python | FastAPI
