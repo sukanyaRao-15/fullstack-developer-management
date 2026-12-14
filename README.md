@@ -1,328 +1,243 @@
-\# Full-Stack Developer Management System
 
+# Full-Stack Developer Management System
 
+A responsive full-stack web application built with **Angular 17, Python and FastAPI** to manage developer records, user authentication and file uploads.
 
-A full-stack web application built using FastAPI and Angular to manage developer records securely.
+The application demonstrates frontend and backend integration, secure authentication, role-based access control, database operations and file management.
 
+## Application Highlights
 
-
-The application includes user authentication, role-based access control, developer management, and file uploads with backend validation.
-
-
-
-
-
-Technologies Used
-
-
-
-&#x20;Backend
-
-\- Python
-
-\- FastAPI
-
-\- SQLAlchemy
-
-\- SQLite
-
-\- JWT Authentication
-
-\- Pytest
-
-
-
-Frontend
-
-\- Angular
-
-\- TypeScript
-
-\- HTML
-
-\- CSS
-
-\- RxJS
-
-
-
-Tools
-
-\- Git and GitHub
-
-\- Visual Studio Code
+- Responsive Angular dashboard
+- User registration and login
+- JWT access and refresh token authentication
+- Admin and User roles
+- Developer CRUD operations
+- Search, sorting and pagination
+- Secure file upload and download
+- Automated backend testing with Pytest
 
 
 
 
 
-Features
+## Technologies Used
+
+### Backend
+- Python 3.12
+- FastAPI
+- SQLAlchemy
+- SQLite
+- JWT Authentication
+- Pytest
+
+### Frontend
+- Angular 17
+- TypeScript
+- HTML5
+- CSS3
+- RxJS
+
+### Tools
+- Git and GitHub
+- Visual Studio Code
+- VS Code Terminal
 
 
 
-\- User registration and login
+## Features
 
-\- JWT-based authentication
+### Authentication and Security
+- User registration and login
+- JWT access and refresh token authentication
+- Refresh token rotation and revocation
+- Password hashing
+- Role-based access control (Admin and User)
+- Protected API endpoints
 
-\- Access and refresh token management
+### Developer Management
+- Create, view, update and delete developer records
+- Search by developer name or skill
+- Pagination and sorting
+- Admin-only delete permissions
 
-\- Role-based access control (Admin and User)
+### File Management
+- Upload PDF, PNG and JPEG files
+- Maximum file size of 5 MB
+- File extension, MIME type and content validation
+- Unique filenames for uploaded files
+- View uploaded files
+- Download uploaded files
 
-\- Create, view, update, and delete developer records
-
-\- Search developers by name or skill
-
-\- Pagination and sorting
-
-\- Secure file uploads
-
-\- File type, size, extension, and content validation
-
-\- Backend API testing using Pytest
-
-\- Angular frontend integration with FastAPI
-
-
-
-
-
-Project Structure
+### Frontend
+- Responsive Angular dashboard
+- Login and registration pages
+- Mobile-friendly layout
+- Success and error messages
+- Integration with FastAPI backend
 
 
+## Project Structure
 
-python/
-
+```text
+fullstack-developer-management/
 │
-
+├── developers-frontend/
+│   ├── src/
+│   │   └── app/
+│   │       ├── components/
+│   │       │   ├── login/
+│   │       │   └── register/
+│   │       ├── file-upload/
+│   │       ├── interceptors/
+│   │       └── services/
+│   ├── package.json
+│   └── angular.json
+│
 ├── main.py
-
 ├── auth.py
-
 ├── security.py
-
 ├── database.py
-
 ├── models.py
-
 ├── schemas.py
-
 ├── uploads.py
-
-├── test\_main.py
-
-├── test\_security.py
-
+├── create_admin.py
+├── test_main.py
+├── test_security.py
 ├── requirements.txt
-
 ├── .gitignore
-
-├── README.md
-
-│
-
-└── developers-frontend/
-
-&#x20;   ├── src/
-
-&#x20;   │   └── app/
-
-&#x20;   │       ├── components/
-
-&#x20;   │       ├── file-upload/
-
-&#x20;   │       ├── interceptors/
-
-&#x20;   │       └── services/
-
-&#x20;   ├── package.json
-
-&#x20;   └── angular.json
+└── README.md
+```
 
 
 
 
 
-Installation and Setup
 
+## Installation and Setup
 
+### 1. Clone the Repository
 
-1\. Clone the repository
-
-
-
+```bash
 git clone https://github.com/sukanyaRao-15/fullstack-developer-management.git
-
 cd fullstack-developer-management
+```
 
+### 2. Backend Setup
 
+Create a virtual environment:
 
-
-
-&#x20;2. Backend setup
-
-
-
-Create and activate a virtual environment:
-
-
-
+```bash
 python -m venv .venv
+```
 
-.venv\\Scripts\\activate
+Activate it on Windows:
 
-
+```bash
+.venv\Scripts\activate
+```
 
 Install dependencies:
 
-
-
-
-
+```bash
 pip install -r requirements.txt
+```
 
+Create a `.env` file in the project root:
 
-
-Create a `.env` file in the project root and configure your JWT secret:
-
-
-
-
-
-SECRET\_KEY=your-own-secure-secret-key
-
-
-
-
+```env
+SECRET_KEY=your-own-secure-secret-key
+```
 
 Start the FastAPI server:
 
-
-
-
-
+```bash
 uvicorn main:app --reload
+```
 
-
-
-
-
-Open the API documentation:
-
-
+Open API documentation:
 
 http://127.0.0.1:8000/docs
 
-
-
-3\. Frontend setup
-
-
+### 3. Frontend Setup
 
 Open a second terminal:
 
-
-
-
-
+```bash
 cd developers-frontend
-
 npm install
-
 ng serve
-
-
-
-
+```
 
 Open the Angular application:
 
+http://localhost:4200/
 
-
-http://localhost:4200
-
-
-
-4\. Run backend tests
-
-
+### 4. Run Backend Tests
 
 From the project root:
 
-
-
+```bash
 pytest -v
+```
+
+### Testing
+- Backend automated tests using Pytest
+- Authentication and authorization tests
+- Developer API tests
+- File upload validation tests
 
 
 
 
+## API Endpoints
 
-API Endpoints
+### Authentication
 
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate user |
+| POST | `/auth/refresh` | Refresh access token |
+| GET | `/auth/me` | Get current user details |
 
+### Developer Management
 
-Authentication
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/db/developers` | Get developer records |
+| POST | `/db/developers` | Add a developer |
+| GET | `/db/developers/{id}` | Get developer details |
+| PUT | `/db/developers/{id}` | Update developer details |
+| DELETE | `/db/developers/{id}` | Delete developer (Admin only) |
 
-\- `POST /auth/register` - Register a user
+### File Management
 
-\- `POST /auth/login` - Login
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/uploads/` | Upload a file |
+| GET | `/uploads/` | List uploaded files |
+| GET | `/uploads/download/{saved_filename}` | Download a file |
 
-\- `POST /auth/refresh` - Refresh access token
-
-\- `GET /auth/me` - Get current user details
-
-
-
-Developer Management
-
-\- `GET /db/developers` - Get developer records
-
-\- `POST /db/developers` - Add a developer
-
-\- `GET /db/developers/{id}` - Get developer details
-
-\- `PUT /db/developers/{id}` - Update a developer
-
-\- `DELETE /db/developers/{id}` - Delete a developer (Admin only)
-
-
-
-File Upload
-
-\- `POST /uploads/` - Upload a file
+**Note:** Protected endpoints require a valid access token.
 
 
+## Application Screenshots
 
-Note: Protected endpoints require a valid access token.
+Screenshots of the application will be added here.
 
+### Login Page
 
+### Registration Page
 
-Testing
+### Developer Dashboard
 
-
-
-The backend includes automated tests using Pytest.
-
-
-
-To run the test suite:
+### File Upload and Download
 
 
+## Author
 
+Full-Stack Developer | Angular | TypeScript | Python | FastAPI
 
+Developed as a full-stack project to demonstrate frontend development, backend API design, authentication, database management and file handling.
 
-pytest -v
-
-
-
-
-
-The project test suite currently contains 60 passing tests covering authentication, developer management, role-based access, security, and file uploads.
-
-
-
-Author
-
-
-
-Developed as a full-stack learning project using FastAPI and Angular.
 
