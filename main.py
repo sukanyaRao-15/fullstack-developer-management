@@ -11,7 +11,7 @@ from schemas import DeveloperCreate, UserCreate, UserLogin, UserResponse
 from auth import router as auth_router
 from security import get_current_user, require_admin
 from uploads import router as uploads_router
-
+import os
 
 Base.metadata.create_all(bind=engine)
 
@@ -19,9 +19,14 @@ app = FastAPI()
 app.include_router(auth_router)
 app.include_router(uploads_router)
 
+frontend_url = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:4200"
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=[frontend_url],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

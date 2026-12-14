@@ -13,7 +13,7 @@ METADATA_FILE = os.path.join(UPLOAD_DIR, "file_metadata.json")
 
 router = APIRouter(prefix="/uploads", tags=["Uploads"])
 
-UPLOAD_DIR = "uploads"
+UPLOAD_DIR = os.getenv("UPLOAD_DIR", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
