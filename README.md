@@ -15,9 +15,25 @@ The application demonstrates frontend and backend integration, secure authentica
 - Search, sorting and pagination
 - Secure file upload and download
 - Automated backend testing with Pytest
+- Cloudinary integration for persistent file storage
+- Secure PDF, PNG and JPEG file uploads and downloads
+- File validation for file types, extensions and file signatures
+- Maximum file upload size of 5 MB
+- Unique filenames to prevent file conflicts
 
 
+## File Storage
 
+The application uses Cloudinary for persistent file storage.
+
+Features:
+- Cloud-based storage for uploaded documents and images
+- Supports PDF, PNG and JPEG files
+- Authenticated upload and download endpoints
+- Unique public IDs for uploaded files
+- Original filenames preserved in the application
+- File metadata stored in PostgreSQL
+- Cloudinary credentials managed through environment variables
 
 
 ## Technologies Used
@@ -26,7 +42,9 @@ The application demonstrates frontend and backend integration, secure authentica
 - Python 3.12
 - FastAPI
 - SQLAlchemy
-- SQLite
+- SQLite (local development)
+- PostgreSQL (production)
+- Cloudinary (file storage)
 - JWT Authentication
 - Pytest
 
@@ -145,7 +163,13 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-SECRET_KEY=your-own-secure-secret-key
+DATABASE_URL=your_database_url
+SECRET_KEY=your_secret_key
+FRONTEND_URL=http://localhost:4200
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
 Start the FastAPI server:

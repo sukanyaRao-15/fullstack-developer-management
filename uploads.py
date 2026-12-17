@@ -1,10 +1,14 @@
 import os
 import uuid
 from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
-from fastapi.responses import FileResponse
 from security import get_current_user
 import models
 import json
+from sqlalchemy.orm import Session
+from database import get_db
+import cloudinary.uploader
+import cloudinary_config
+from fastapi.responses import RedirectResponse
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -19,8 +23,11 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
 @router.post("/")
-async def upload_file(file: UploadFile = File(...),current_user: models.User = Depends(get_current_user)):
-
+async def upload_file(
+    file: UploadFile = File(...),
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
     contents = await file.read(MAX_FILE_SIZE + 1)
 
     if not contents:
@@ -93,95 +100,85 @@ async def upload_file(file: UploadFile = File(...),current_user: models.User = D
         detail="unsupported file"
     )
     
+    
     safe_filename = os.path.basename(file.filename)
 
-    unique_filename = f"{uuid.uuid4()}-{safe_filename}"
+    resource_type = (
+        "raw" if file.content_type == "application/pdf"
+        else "image"
+    )
 
-    file_path = os.path.join(UPLOAD_DIR, unique_filename)
+    upload_result = cloudinary.uploader.upload(
+        contents,
+        resource_type=resource_type,
+        folder="developer-management",
+        public_id=f"{uuid.uuid4()}-{safe_filename}",
+        overwrite=False
+    )
 
-    with open(file_path, "wb") as f:
-            f.write(contents)
-    if os.path.exists(METADATA_FILE):
-        with open(METADATA_FILE, "r") as f:
-            metadata = json.load(f)
-    else:
-        metadata = {}
+    uploaded_file = models.UploadedFile(
+        original_filename=safe_filename,
+        public_id=upload_result["public_id"],
+        secure_url=upload_result["secure_url"],
+        content_type=file.content_type,
+        resource_type=resource_type,
+        user_id=current_user.id
+    )
 
-    metadata[unique_filename] = safe_filename
-
-    with open(METADATA_FILE, "w") as f:
-        json.dump(metadata, f, indent=4)
+    db.add(uploaded_file)
+    db.commit()
+    db.refresh(uploaded_file)
 
     return {
-        "original_filename": file.filename,
-        "saved_filename": unique_filename,
-        "content_type": file.content_type,
-        "message":"file uploaded successfully",
+        "original_filename": uploaded_file.original_filename,
+        "saved_filename": uploaded_file.public_id,
+        "content_type": uploaded_file.content_type,
+        "message": "File uploaded successfully"
     }
+
+
 
 
 @router.get("/")
 def get_uploaded_files(
-    current_user: models.User = Depends(get_current_user)
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
-    if os.path.exists(METADATA_FILE):
-        with open(METADATA_FILE, "r") as f:
-            metadata = json.load(f)
-    else:
-        metadata = {}
+    files = db.query(models.UploadedFile).filter(
+        models.UploadedFile.user_id == current_user.id
+    ).all()
 
-    files = []
-
-    for saved_filename in os.listdir(UPLOAD_DIR):
-        if saved_filename == "file_metadata.json":
-            continue
-
-        original_filename = metadata.get(saved_filename)
-
-        if original_filename is None:
-            try:
-                uuid.UUID(saved_filename[:36])
-                original_filename = saved_filename[37:]
-            except (ValueError, IndexError):
-                original_filename = saved_filename
-
-        files.append({
-            "original_filename": original_filename,
-            "saved_filename": saved_filename
-        })
     return {
-        "files": files
+        "files": [
+            {
+                "original_filename": file.original_filename,
+                "saved_filename": file.public_id
+            }
+            for file in files
+        ]
     }
 
-@router.get("/download/{saved_filename}")
+
+@router.get("/download/{saved_filename:path}")
 def download_file(
     saved_filename: str,
-    current_user: models.User = Depends(get_current_user)
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
-    safe_filename = os.path.basename(saved_filename)
+    uploaded_file = db.query(models.UploadedFile).filter(
+        models.UploadedFile.public_id == saved_filename,
+        models.UploadedFile.user_id == current_user.id
+    ).first()
 
-    if safe_filename != saved_filename:
-        raise HTTPException(status_code=400, detail="Invalid filename")
+    if not uploaded_file:
+        raise HTTPException(
+            status_code=404,
+            detail="File not found"
+        )
 
-    file_path = os.path.join(UPLOAD_DIR, safe_filename)
-
-    if not os.path.isfile(file_path):
-        raise HTTPException(status_code=404, detail="File not found")
-
-    if os.path.exists(METADATA_FILE):
-        with open(METADATA_FILE, "r") as f:
-            metadata = json.load(f)
-    else:
-        metadata = {}
-
-    original_filename = metadata.get(
-        safe_filename,
-        safe_filename[37:] if len(safe_filename) > 37 else safe_filename
-    )
-
-    return FileResponse(
-        path=file_path,
-        filename=original_filename
+    return RedirectResponse(
+        url=uploaded_file.secure_url,
+        status_code=302
     )
 
 

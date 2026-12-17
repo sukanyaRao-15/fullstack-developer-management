@@ -26,3 +26,16 @@ class RefreshToken(Base):
     token = Column(String, unique=True, nullable=False)
     is_revoked = Column(Boolean, default=False, nullable=False)
     expires_at = Column(DateTime, nullable=False)
+
+
+class UploadedFile(Base):
+    __tablename__ = "uploaded_files"
+
+    id = Column(Integer, primary_key=True, index=True)
+    original_filename = Column(String, nullable=False)
+    public_id = Column(String, unique=True, nullable=False)
+    secure_url = Column(String, nullable=False)
+    content_type = Column(String, nullable=False)
+    resource_type = Column(String, nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, nullable=False, server_default=__import__("sqlalchemy").func.now())
